@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "C:\\Users\\alexander.martinez\\Desktop\\Produccion\\fapepeneo-version-1-0.3-estable\\pepeneoV1\\platforms\\android\\app\\build\\intermediates\\incremental\\mergeDebugResources\\merged.dir\\values-az\\values-az.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\alexander.martinez\\.gradle\\caches\\transforms-1\\files-1.1\\support-compat-27.1.1.aar\\7e0cc090c1aecf2cf64ad93fb07290dd\\res\\values-az\\values-az.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "100",
+                        "endOffsets": "151"
+                    }
+                }
+            ]
+        }
+    ]
+}

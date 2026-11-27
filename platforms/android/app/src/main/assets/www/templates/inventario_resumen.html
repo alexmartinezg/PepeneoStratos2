@@ -1,0 +1,65 @@
+<ion-view view-title="Inventario" class="backgroud">
+    <ion-content class="content">
+
+        <div>
+            <div style="display: flex;justify-content: space-between;">
+
+                <div>
+                    <!-- <button class="button button-calm" ng-click="sendOrden(pepeneo)">Enviar Lista</button> -->
+                </div>
+            </div>
+        </div>
+        <div class="contenedor">
+
+
+            <div class="detail_dia">
+                <h3>Resumen inventario</h3>
+                <p><b>Total Prodcutos Escaneados: {{detalleInventario.tProductosEscaneados}}</b> </p>
+                <p><b>Porcentaje: {{detalleInventario.porcentajeAvance}}%</b></p>
+                <p><b>Total productos: {{detalleInventario.tProductos}}</b></p>
+                <p><b>División de días: {{detalleInventario.dias}}</b></p>
+            </div>
+            <div ng-repeat="(key,p) in inventarioResumenDia " class="box-dia">
+
+                <div class="title-product">
+                    <h2 style="color: white;">Día #{{key+1}} <button ng-click="goInventario(key+1,p)">Ir a
+                            inventario</button></h2>
+                </div>
+                <div class="detail_dia">
+                    <p><b>Primer Producto: {{p.primero_elemento_name}}</b> </p>
+                    <p><b>Ultimo Producto: {{p.ultimo_elemento_name}}</b></p>
+                </div>
+                <div class="detail_dia">
+                    <p><b>Productor por contar: {{p.por_contar}}</b> </p>
+                    <p><b>Productos en bodega: {{p.bodega}}</b></p>
+                </div>
+                <div class="detail_dia">
+                    <p><b>Productor con error: {{p.error}}</b> </p>
+                    <p><b>Productos ocultos: {{p.ocultos}}</b></p>
+                </div>
+
+                <div class="detail_dia">
+                    <p><b>Productos escaneados: {{p.escaneados}}</b> </p>
+                    <p><b>Porcentaje de productos escaneados: {{p.porcentajeDia}}%</b> </p>
+
+                </div>
+                <div class="detail_dia">
+                    <p><b>Total productos por día: {{p.total}}</b> </p>
+                </div>
+                <!-- <div class="buttoms-box">
+                    <button ng-if="p.qty>p.scan" ng-click="verificarParametroConteoManual(key,p)" class="buttom-style button button-royal" style="background: #4ca574;padding-left: 1px;padding-right: 1px;">Agregar</button>
+                    <button ng-if="p.oculto!=1" ng-click="ocultarItem(key,p)" class="buttom-style button button-royal" style="background:gray;padding-left: 1px;padding-right: 1px;">Ocultar</button>
+                    <button ng-if="p.scan>0" ng-click="resolver(p)" class="buttom-style button button-royal" style="background: #ff6666;padding-left: 1px;padding-right: 1px; border: 0px;">Quitar</button>
+                </div>  -->
+            </div>
+
+        </div>
+    </ion-content>
+    <div style="position:absolute; bottom:0; text-align: right !important;padding: 5px;">
+        <button ng-click="resetPepeneo()"
+            class="button-select fuente imcomplete button button-royal small">Reniciar</button>
+    </div>
+    <div class="FinalIventario">
+        -
+    </div>
+</ion-view>

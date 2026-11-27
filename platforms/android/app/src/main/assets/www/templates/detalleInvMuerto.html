@@ -1,0 +1,76 @@
+<ion-view view-title="Detalle Compra #{{datosInventario.compra}}" class="backgroud">
+    <ion-content class="content" overflow-scroll="false" scroll="true">
+
+        <div class="head">
+            <div class="button-box">
+                <div style="display: flex; justify-content: space-between; gap: 8px;">
+                    <div class="list" style="width: 100%; margin-bottom: 5px !important;">
+                        <label class="item item-input item-select">
+                            <select ng-model="orden" ng-change="ordenar(orden, filtro)" style="max-width: 100% !important; width: 100%;">
+                                <option value="" selected>Ordenar Por:</option>
+                                <option ng-value="1">Nombre A-Z</option>
+                                <option ng-value="2">Nombre Z-A</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div>
+                        <button class="button button-calm" ng-click="sendInventario(productos)">Enviar</button>
+                    </div>
+                </div>
+
+                <div class="list" style="margin-bottom: 7px;">
+                    <label class="item item-input item-select">
+                        <select style="max-width: 100% !important; width: 100%;" ng-model="filtro" ng-change="cargarProductos(filtro, orden)">
+                            <option value="" selected>Filtrar por:</option>
+                            <option ng-value="1">Lista Completa</option>
+                            <option ng-value="2">Por Contar</option>
+                            <option ng-value="3">Con Exceso</option>
+                            <option ng-value="4">Faltantes</option>
+                            <option ng-value="5">Reiniciar</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+
+            <div>
+                <input placeholder="  Buscar por Nombre o Código" ng-model="searchWord" type="text" class="block"
+                       style="width: 100%; height: 35px; border: 1px solid green; border-radius: 4px; padding-left: 8px;">
+            </div>
+        </div>
+
+        <div class="contenedor" style="margin-top: 10px; padding-bottom: 70px;">
+            <div ng-repeat="(key, p) in productos | filter:searchWord track by $index"
+                 class="box-products" style="margin-bottom: 15px;">
+
+                <div class="title-product">
+                    <p style="font-size: 15px; color: white; margin: 0; padding: 6px;">
+                        <b>{{p.prod}}</b> <br>
+                        <span style="font-size: 12px; opacity: 0.9;">Cód: {{p.codigoProducto}} | CB: {{p.codigodebarra}}</span>
+                    </p>
+                </div>
+
+                <div ng-class="p.scan > p.cantidad ? 'exceso' : (p.scan == p.cantidad ? 'listo' : 'incompleto')" class="detail">
+                    <p><b>Req: {{p.cantidad}}</b></p>
+                    <p><b>Contado: {{p.scan}}</b></p>
+                </div>
+
+                <div class="buttoms-box">
+                    <button ng-if="p.cantidad > p.scan" ng-click="manualInput(key, p)" class="buttom-style button button-royal"
+                            style="background: #4ca574; padding: 0 8px;">+ CONTEO</button>
+                    <button ng-if="p.cantidad > p.scan && p.oculto == 0" ng-click="ocultarItem(key, p)" class="buttom-style button button-royal"
+                            style="background: gray; padding: 0 8px;">FALTANTE</button>
+                    <button ng-if="p.scan > 0" ng-click="resolver(p)" class="buttom-style button button-royal"
+                            style="background: #ff6666; padding: 0 8px; border: 0;">Quitar</button>
+                </div>
+            </div>
+        </div>
+    </ion-content>
+
+    <div style="position: absolute; bottom: 0; left: 10px; padding: 5px; z-index: 10;">
+        <button ng-click="showAll(1)" class="button-select fuente imcomplete button button-royal small">L. Completa</button>
+    </div>
+
+    <div style="position: absolute; bottom: 0; right: 10px; padding: 5px; z-index: 10;">
+        <button ng-click="getIncompleto(1)" class="button-select fuente imcomplete button button-royal small">Por Contar</button>
+    </div>
+</ion-view>

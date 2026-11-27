@@ -1,0 +1,53 @@
+<ion-view title="Inicio" class="backgroud no-header" hide-back-button="true">
+    <ion-navbar>
+
+    </ion-navbar>
+    <ion-content ng-class="{expanded:$scope.isExpanded}">
+        <div class="hero slide-up" style="background-image: url('img/profile-bg.jpg');height:100px">
+            <div class="content">
+                <h3><a class="light"></a></h3>
+            </div>
+        </div>
+        <div class="tabs tabs-dark tabs-icon-top static">
+            <a ui-sref="app.ordenes" class="tab-item">
+                <i class="icon ion-clipboard"></i> Pepeneo
+            </a>
+            <a ui-sref="app.consolidado" class="tab-item">
+                <i class="icon ion-ios-paper"></i> Consolidado
+            </a>
+            <a ui-sref="app.inventario_resumen" class="tab-item">
+                <i class="icon ion-stats-bars"></i> Inventario
+            </a>
+            <a ui-sref="app.invMuerto" class="tab-item">
+                <i class="icon ion-pie-graph"></i> Inv Muerto
+            </a>
+        </div>
+        <div class="padding">
+            <div class="list" style="width: 100%;margin-bottom:5px !important;">
+                <h4>Moneda:</h4>
+                <label class="item item-input item-select">
+                    <select ng-model="selectedOption" ng-options="option.name for option in options"
+                            ng-change="CambioMoneda(selectedOption)" style="max-width: 100% !important;width: 100%;">
+                    </select>
+                </label>
+            </div>
+            <div class="">
+                <h4>Cantidad de días para dividir el inventario:</h4>
+
+                <input ng-model="divisionDias" type="text" style="max-width: 50% !important;width: 100%;">
+                <div>
+                    <br>
+                    <button ng-click="changeDias(divisionDias)"
+                            class="button-select fuente imcomplete button button-royal large">Guardar</button>
+                </div>
+            </div>
+            <div style="margin-top: 20px;">
+                <button ng-click="actualizarApp()" ng-disabled="actualizando"
+                        class="button button-block button-balanced">
+                    <i class="icon ion-android-download"></i>
+                    {{ actualizando ? 'Descargando (' + progresoDescarga + '%)...' : 'Actualizar Aplicación' }}
+                </button>
+            </div>
+        </div>
+    </ion-content>
+</ion-view>

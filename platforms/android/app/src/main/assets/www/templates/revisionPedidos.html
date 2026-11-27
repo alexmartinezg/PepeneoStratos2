@@ -1,0 +1,64 @@
+<ion-view view-title="Revisión de Pedidos" class="backgroud">
+
+    <ion-content>
+
+        <div ng-repeat="cliente in clientes"
+             class="list container-item">
+
+            <!-- CABECERA CLIENTE -->
+            <div class="card-gallery ink item list-item">
+
+                <div class="head-title">
+                    <h3 style="color:white;text-align:center;">
+                        {{cliente.nombre_cliente}}
+                    </h3>
+                </div>
+
+                <!-- FACTURAS DESGLOSADAS -->
+                <div ng-repeat="pedido in cliente.pedidos"
+                     class="row"
+                     style="border-top:1px solid gray;background-color:white;">
+
+                    <div class="col col-40">
+                        <p><b>Factura:</b> {{pedido.cod_venta}}</p>
+                    </div>
+
+                    <div class="col col-30">
+                        <p>{{pedido.fecha}}</p>
+                    </div>
+
+                    <div class="col col-30">
+                        <p><b>{{pedido.total}}</b></p>
+                    </div>
+
+                </div>
+
+                <!-- TOTAL CLIENTE -->
+                <div class="row"
+                     style="background-color:#e5ffe5;border-top:1px solid gray;">
+
+                    <div class="col col-100">
+                        <p style="text-align:right;margin-right:10px;">
+                            <b>Total Cliente: {{cliente.totalCliente}}</b>
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- TOTAL GENERAL -->
+        <div style="text-align:center;margin:20px;">
+            <h3>Total General: {{totalGeneral}}</h3>
+        </div>
+        <div style="text-align:center;margin:20px;">
+            <button ng-click="irADetalleGeneral()"
+                    class="button button-royal"
+                    style="background:#4ca574;border:0px;">
+                Procesar Productos
+            </button>
+        </div>
+    </ion-content>
+</ion-view>

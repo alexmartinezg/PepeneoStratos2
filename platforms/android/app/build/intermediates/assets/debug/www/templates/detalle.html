@@ -1,0 +1,87 @@
+<ion-view view-title="Detalle" class="backgroud">
+    <ion-content class="content">
+
+        <!-- Encabezado y Controles -->
+        <div class="head">
+            <div class="button-box">
+                <div style="display: flex; justify-content: space-between;">
+                    <div class="list" style="width: 100%; margin-bottom: 5px !important;">
+                        <label class="item item-input item-select">
+                            <select ng-model="orden" ng-change="ordenar(orden, filtro)" style="max-width: 100% !important; width: 100%;">
+                                <option value="" selected>Ordenar Por:</option>
+                                <option ng-value="1">A-Z</option>
+                                <option ng-value="2">Z-A</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div>
+                        <button class="button button-calm" ng-click="sendOrden(pepeneo)">Enviar Lista</button>
+                    </div>
+                </div>
+
+                <div class="list" style="margin-bottom: 7px;">
+                    <label class="item item-input item-select">
+                        <select style="max-width: 100% !important; width: 100%;" ng-model="filtro" ng-change="cargarProductos(filtro, orden)">
+                            <option value="" selected>Filtrar por:</option>
+                            <option ng-value="1">Lista Completa</option>
+                            <option ng-value="2">Por Penenar</option>
+                            <option ng-value="3">Errores</option>
+                            <option ng-value="4">Faltantes</option>
+                            <option ng-value="5">Reiniciar</option>
+                            <option ng-value="6">Ver Ultimo</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Buscador -->
+            <div>
+                <input placeholder=" Buscar Producto" ng-model="searchWord" type="text" class="block" style="width: 100%; height: 30px; border: 1px solid green; position: relative;">
+            </div>
+        </div>
+
+        <!-- Contenedor de Productos (Con el padding-bottom agregado para liberar el último ítem) -->
+        <div class="contenedor" style="padding-bottom: 80px;">
+            <div ng-repeat="(key, p) in pepeneo | filter:searchWord | limitTo:limite track by $index" class="box-products" style="margin-bottom: 25px;">
+
+                <!-- Título Ajustado (Sin espacios vacíos) -->
+                <div class="title-product" style="padding: 5px;">
+                    <p style="font-size: 13px; color: white; margin: 0; line-height: 1.2; text-align: center;">
+                        {{p.prd_name}}<br>
+                        CB:{{p.barcode}} | Ubic: {{ p.ubicacionBodega || p.ubicacionBodega2 || p.ubicacionBodega3 || p.ubicacionBodega4 || p.ubicacionBodega5 || 'NA' }}<br>
+                        Lote: {{p.lote}} | Existencia:{{p.existenciaLote}}<br>
+                        fecha: {{p.fechaExpiracion}}
+                    </p>
+                </div>
+
+                <!-- Detalle Numérico Ajustado en Línea -->
+                <div ng-class="p.scan > p.qty ? 'exceso' : (p.scan == p.qty ? 'listo' : 'incompleto')" class="detail" style="display: flex; justify-content: space-around; padding: 6px 0;">
+                    <p style="margin: 0; font-size: 14px;"><b>C: {{p.qty}}</b></p>
+                    <p style="margin: 0; font-size: 14px;"><b>CC: {{p.scan}}</b></p>
+                    <p style="margin: 0; font-size: 14px;"><b>{{moneda}}:{{p.precio}}</b></p>
+                </div>
+
+                <!-- Botones Originales -->
+                <div class="buttoms-box">
+                    <button ng-if="p.qty > p.scan" ng-click="manualInput(key, p)" class="buttom-style button button-royal" style="background: #4ca574; padding-left: 1px; padding-right: 1px;">Agregar</button>
+                    <button ng-if="p.qty > p.scan && p.oculto == 0" ng-click="ocultarItem(key, p)" class="buttom-style button button-royal" style="background: gray; padding-left: 1px; padding-right: 1px;">Faltante</button>
+                    <button ng-if="p.scan > 0" ng-click="resolver(p)" class="buttom-style button button-royal" style="background: #ff6666; padding-left: 1px; padding-right: 1px; border: 0px;">Quitar</button>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 25px;">
+                <ion-infinite-scroll immediate-check="false" on-infinite="loadMore()" distance="2%" ng-if="hasMore"></ion-infinite-scroll>
+            </div>
+        </div>
+    </ion-content>
+
+    <!-- Botones Flotantes Inferiores -->
+    <div style="position: absolute; bottom: 0; text-align: right !important; padding: 5px;">
+        <button ng-click="showAll(1)" class="button-select fuente imcomplete button button-royal small">L. Completa</button>
+    </div>
+
+    <div style="position: absolute; bottom: 0; text-align: left !important; padding: 5px; right: 10px;">
+        <button ng-click="getIncompleto(1)" class="button-select fuente imcomplete button button-royal small">Por Pepenar</button>
+    </div>
+
+</ion-view>

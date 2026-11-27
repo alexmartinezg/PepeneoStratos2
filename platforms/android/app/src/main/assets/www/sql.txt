@@ -1,0 +1,61 @@
+CREATE TABLE detalle (
+id INTEGER Primary Key AUTOINCREMENT,
+cod_venta integer,
+prd_code varchar(512),
+prd_name varchar(512),
+qty integer,
+barcode varchar(512),
+barcode2 varchar(512),
+barcode3 varchar(512),
+barcode4 varchar(512),
+barcode5 varchar(512),
+ubicacionBodega varchar(512),
+ubicacionBodega2 varchar(512),
+ubicacionBodega3 varchar(512),
+ubicacionBodega4 varchar(512),
+ubicacionBodega5 varchar(512),
+lote varchar(512),
+existenciaLote varchar(512),
+fechaExpiracion varchar(512),
+scan integer,
+precio integer,
+oculto integer
+);
+
+CREATE TABLE inventario (
+id INTEGER Primary Key AUTOINCREMENT,
+prd_code varchar(512),
+prd_name varchar(512),
+qty integer,
+barcode varchar(512),
+barcode2 varchar(512),
+barcode3 varchar(512),
+barcode4 varchar(512),
+barcode5 varchar(512),
+ubicacionBodega varchar(512),
+ubicacionBodega2 varchar(512),
+ubicacionBodega3 varchar(512),
+ubicacionBodega4 varchar(512),
+ubicacionBodega5 varchar(512),
+lote varchar(512),
+existenciaLote varchar(512),
+fechaExpiracion varchar(512),
+scan integer,
+oculto integer,
+date varchar(512),
+bodega integer
+);
+
+
+CREATE TABLE ordenes (
+id INTEGER Primary Key AUTOINCREMENT,
+cod_venta integer,
+id_cliente integer,
+nombre varchar(512),
+nombre_cliente varchar(512),
+cant_contada integer,
+fecha varchar(512),
+total integer,
+comentario varchar(512)
+);
+

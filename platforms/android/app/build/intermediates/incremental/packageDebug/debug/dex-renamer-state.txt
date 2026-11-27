@@ -1,0 +1,4 @@
+#Mon Nov 23 15:53:35 CST 2026
+base.0=C\:\\Users\\alexander.martinez\\Desktop\\Produccion\\fapepeneo-version-1-0.3-estable\\pepeneoV1\\platforms\\android\\app\\build\\intermediates\\transforms\\dexMerger\\debug\\0
+path.0=classes.dex
+renamed.0=classes.dex

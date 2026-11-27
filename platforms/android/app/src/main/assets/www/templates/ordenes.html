@@ -1,0 +1,53 @@
+<ion-view view-title="Ordenes" class="backgroud">
+    <ion-content ng-class="{expanded:$scope.isExpanded}">
+        <ion-refresher pulling-text="Arrastra para actualizar" on-refresh="doRefresh()">
+        </ion-refresher>
+        <!--<div class="hero slide-up" style="background-image: url('img/profile-bg.jpg');height:50px">
+            <div class="content">
+                <h3><a class="light"></a></h3>
+            </div>
+        </div>
+        <div class="tabs tabs-dark tabs-icon-top static">
+            <a ui-sref="app.pendiente" class="tab-item">
+                <i class="icon ion-log-out"></i> Ordenes Pendientes
+            </a>
+            <a ui-sref="app.history" class="tab-item">
+                <i class="icon ion-bag"></i> Historial de Ordenes
+            </a>
+        </div>-->
+        <h4 class=" title1">Pendiente a Entregar</h4>
+        <input placeholder="  Buscar Orden o Categoría" ng-model="searchWord" type="text" class="block"
+               style="margin: 5%;padding-right:20px;width: 90%;">
+        <!--animate-fade-slide-in-right-->
+        <div ng-repeat="v in ventas | filter: searchWord | orderBy: 'nombre'" class="list container-item">
+            <div ng-click="gotoDetalle({{v.cod_venta}})" class="card-gallery ink item list-item">
+                <div class="head-title">
+                    <h3 style="color: white; text-align: center;white-space: normal;">
+                        {{v.cod_venta}} | {{v.nombre}} <br>
+                        Categoria: {{v.comentario}}
+
+                    </h3>
+
+                </div>
+                <div class="row" style="border-top:1px solid gray;background-color: white; ">
+                    <div class="col col-40">
+                        <p style="margin-left:2px"><b>{{moneda}}.{{v.total}}</b></p>
+                    </div>
+                    <div class="col col-40">
+                        <p style="margin-left:2px;white-space:normal">{{v.fecha}}</p>
+                    </div>
+                    <div class="col col-20">
+                        <p style="text-align:center"><i class="ion-chevron-right" style="font-size:36px"></i></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ion-content>
+    <!--<ion-footer-bar>
+        <div class="block center">
+            <button ng-show="ventas.length>0" class="aceptar" ng-click="reset()">Reset</button>
+        </div>
+
+
+    </ion-footer-bar>-->
+</ion-view>
