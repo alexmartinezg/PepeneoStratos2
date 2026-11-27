@@ -1,0 +1,37 @@
+<ion-view view-title="Login" >
+    <ion-content style="background: url(img/login.jpg) center; background-size: cover;padding: 5px;">
+        <div class="hero no-header flat" style="margin: 0px; padding-top: 10px;">
+            <div class="content">
+                <div class="app-icon"></div>
+                <h1 style="padding: 0px;margin-top: 1px;margin-bottom: 0px;">FA Handheld</h1>
+                <p style="padding: 0px;margin-top: 1px;margin-bottom: 0px; color:#fff">Version Para Stratos 2</p1>
+            </div>
+        </div>
+        <div class="container">
+            
+            <div class="list" style="margin: 0px;padding: 0px;">
+                <label class="item item-input item-select">
+                    <div class="input-label">
+                        Servidores:
+                    </div>
+                    <select ng-model="credenciales.ip" required>
+                        <option value="" disabled selected>Lista de Servidores</option>
+                        <option value="fa00.ccc.priv">🇭🇳 Honduras</option>
+                        <option value="cr00.ccc.priv">🇨🇷 Costa Rica</option>
+                        <option value="fp00.ccc.priv">🇵🇦 Panamá</option>
+                        <option value="fm00.ccc.priv">🇲🇽 México</option>
+                        <option value="fg00.ccc.priv">🇬🇹 Guatemala</option>
+                        <option value="fe00.ccc.priv">🇸🇻 El Salvador</option>
+                        <option value="fd.ccc.priv">🇩🇴 República Dominicana</option>
+                        <option value="fv00.ccc.priv">🇳🇮 Nicaragua</option>
+                    </select>
+                </label>
+                <ion-md-input id="user" ng-model="credenciales.user" class="text-box" placeholder="Usuario" highlight-color="balanced" type="text"></ion-md-input>
+                <ion-md-input id="pass" ng-model="credenciales.pass" class="text-box" placeholder="Clave" highlight-color="energized" type="password"></ion-md-input>
+            </div>
+            <div class="padding">
+                <button ng-click="login()" class="button button-full button-dark ink text-box">Comenzar</button>
+            </div>
+        </div>
+    </ion-content>   
+</ion-view>

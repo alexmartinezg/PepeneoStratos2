@@ -1,0 +1,290 @@
+<ion-view view-title="Consolidar Ordenes" class="backgroud">
+
+    <ion-content style="padding-bottom:90px;">
+
+        <h4 class="title1">
+            Selecciona Clientes
+        </h4>
+
+        <!-- CONTADOR SELECCIONADOS -->
+        <div style="
+            text-align:center;
+            margin-bottom:10px;
+        ">
+            <b>
+                Seleccionados:
+                {{clientesSeleccionados.length}} / 6
+            </b>
+        </div>
+
+
+        <!-- ========================================= -->
+        <!-- DIVISION POR CATEGORIA -->
+        <!-- ========================================= -->
+        <div
+                ng-repeat="grupo in categoriasConVentas"
+                ng-init="grupo.abierto = false">
+
+
+            <!-- ===================================== -->
+            <!-- TITULO CATEGORIA / COLAPSABLE -->
+            <!-- ===================================== -->
+            <div
+                    ng-click="grupo.abierto = !grupo.abierto"
+                    style="
+                    background:#333;
+                    color:white;
+                    padding:14px;
+                    margin-top:15px;
+                    margin-bottom:8px;
+                    font-size:16px;
+                    font-weight:bold;
+                    text-transform:uppercase;
+                    cursor:pointer;
+                    display:flex;
+                    justify-content:space-between;
+                    align-items:center;
+                ">
+
+                <!-- NOMBRE CATEGORIA -->
+                <div style="
+                    display:flex;
+                    align-items:center;
+                    width:80%;
+                ">
+
+                    <!-- ICONO -->
+                    <i
+                            class="icon"
+                            ng-class="{
+                            'ion-chevron-down': !grupo.abierto,
+                            'ion-chevron-up': grupo.abierto
+                        }"
+                            style="
+                            margin-right:10px;
+                            font-size:18px;
+                        ">
+                    </i>
+
+                    <span>
+                        {{grupo.categoria}}
+                    </span>
+
+                </div>
+
+
+                <!-- CANTIDAD -->
+                <div style="
+                    background:white;
+                    color:#333;
+                    min-width:30px;
+                    height:30px;
+                    line-height:30px;
+                    border-radius:15px;
+                    text-align:center;
+                    font-size:12px;
+                    padding:0 7px;
+                ">
+                    {{grupo.ventas.length}}
+                </div>
+
+            </div>
+
+
+            <!-- ===================================== -->
+            <!-- CONTENIDO COLAPSABLE -->
+            <!-- ===================================== -->
+            <div ng-show="grupo.abierto">
+
+
+                <!-- ================================= -->
+                <!-- CLIENTES DE LA CATEGORIA -->
+                <!-- ================================= -->
+                <div
+                        ng-repeat="v in grupo.ventas | filter:{ nombre_cliente : searchWord }"
+                        class="list container-item">
+
+
+                    <div class="card-gallery ink item list-item">
+
+
+                        <!-- ========================= -->
+                        <!-- CLIENTE -->
+                        <!-- ========================= -->
+                        <div
+                                class="head-title"
+                                style="
+                                display:flex;
+                                justify-content:space-between;
+                                align-items:center;
+                            ">
+
+
+                            <div style="width:85%;">
+
+                                <h3 style="
+                                    color:white;
+                                    white-space:normal;
+                                    margin:0;
+                                ">
+                                    {{v.nombre_cliente}}
+                                </h3>
+
+
+                                <div style="
+                                    color:white;
+                                    margin-top:5px;
+                                    font-size:12px;
+                                ">
+                                    {{v.pertenece_a}}
+                                </div>
+
+                            </div>
+
+
+                            <!-- CHECKBOX -->
+                            <input
+                                    type="checkbox"
+                                    ng-checked="isSelected(v)"
+                                    ng-click="$event.stopPropagation(); toggleCliente(v)">
+
+                        </div>
+
+
+                        <!-- ========================= -->
+                        <!-- PEDIDOS -->
+                        <!-- ========================= -->
+                        <div
+                                class="row"
+                                style="
+                                border-top:1px solid #ddd;
+                                background:white;
+                            ">
+
+                            <div class="col">
+
+                                <p style="margin:0;">
+
+                                    <b>
+                                        Pedidos:
+                                    </b>
+
+                                    {{v.codigos_pedidos.join(', ')}}
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ========================= -->
+                        <!-- CANTIDAD -->
+                        <!-- ========================= -->
+                        <div
+                                class="row"
+                                style="
+                                border-top:1px solid #eee;
+                                background:white;
+                            ">
+
+                            <div class="col col-50">
+
+                                <p style="margin:0;">
+
+                                    <b>
+                                        {{v.cantidad_pedidos}}
+                                    </b>
+
+                                </p>
+
+                            </div>
+
+
+                            <div
+                                    class="col col-50"
+                                    style="text-align:right;">
+
+                                <p style="margin:0;">
+                                    Cantidad pedidos
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ========================= -->
+                        <!-- TOTAL -->
+                        <!-- ========================= -->
+                        <div
+                                class="row"
+                                style="
+                                border-top:1px solid gray;
+                                background:white;
+                            ">
+
+                            <div class="col col-50">
+
+                                <p>
+
+                                    <b>
+                                        {{moneda}} {{v.total}}
+                                    </b>
+
+                                </p>
+
+                            </div>
+
+
+                            <div
+                                    class="col col-50"
+                                    style="text-align:right;">
+
+                                <p>
+                                    Total consolidado
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </ion-content>
+
+
+    <!-- ========================================= -->
+    <!-- BOTON FLOTANTE -->
+    <!-- ========================================= -->
+    <button
+            class="button button-balanced"
+            ng-click="continuarRevision()"
+            style="
+            position:absolute;
+            bottom:20px;
+            right:20px;
+            z-index:9999;
+            min-width:140px;
+            height:50px;
+            border-radius:25px;
+            font-weight:bold;
+            box-shadow:0 4px 10px rgba(0,0,0,0.35);
+        ">
+
+        CONTINUAR
+
+        <i
+                class="icon ion-chevron-right"
+                style="margin-left:8px;">
+        </i>
+
+    </button>
+
+</ion-view>

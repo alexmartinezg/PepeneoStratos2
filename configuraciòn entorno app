@@ -1,0 +1,22 @@
+
+   Ionic CLI         : 6.18.2 (C:\Users\Daniel\AppData\Roaming\npm\node_modules\@ionic\cli)
+   Ionic Framework   : unknown
+   @ionic/v1-toolkit : 3.1.2
+
+Cordova:
+
+   Cordova CLI       : 8.1.2 (cordova-lib@8.1.1)
+   Cordova Platforms : android 6.2.2
+   Cordova Plugins   : no whitelisted plugins (10 plugins total)
+
+Utility:
+
+   cordova-res : 0.15.4
+   native-run  : 1.5.0
+
+System:
+
+   Android SDK Tools : 26.1.1 (C:\Users\Daniel\AppData\Local\Android\Sdk)
+   NodeJS            : v12.20.0 (C:\Program Files\nodejs\node.exe)
+   npm               : 6.14.8
+   OS                : Windows 10

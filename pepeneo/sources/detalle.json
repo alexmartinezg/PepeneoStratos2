@@ -1,0 +1,577 @@
+[
+  {
+    "cod_venta": 807056,
+    "prod_code": 33,
+    "prd_name": "Solu-Medrol 40mg/ml injectable",
+    "form": "ampolla 1ml",
+    "barcode": "94333",
+    "qty": 4,
+    "scan": 0
+  },
+  {
+    "cod_venta": 807056,
+    "prod_code": 203,
+    "prd_name": "Batrafen Laca para Uñas",
+    "form": "frasco 3ml",
+    "barcode": "7591044107983",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 807056,
+    "prod_code": 272,
+    "prd_name": "Depo-Medrol 40 injectable",
+    "form": "ampolla 1ml",
+    "barcode": "030280010734",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 807056,
+    "prod_code": 357,
+    "prd_name": "Aero-OM 40mg",
+    "form": "30 comprimidos",
+    "barcode": "7751384129803",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 807056,
+    "prod_code": 777,
+    "prd_name": "Enantyum Gel",
+    "form": "tubo de 30g",
+    "barcode": "7406048001031",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 807056,
+    "prod_code": 840,
+    "prd_name": "Atrovent Solucion para Nebulizador",
+    "form": "frasco con 20ml",
+    "barcode": "7501037908930",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 807056,
+    "prod_code": 962,
+    "prd_name": "Clexane 40mg Injectable",
+    "form": "2 jeringas pre-llenadas",
+    "barcode": "3582910028055",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 807056,
+    "prod_code": 1304,
+    "prd_name": "Xinatos Jarabe",
+    "form": "frasco de 120ml",
+    "barcode": "7420025000534",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 807056,
+    "prod_code": 1877,
+    "prd_name": "Sudagrip Injectable",
+    "form": "ampolla de 5ml",
+    "barcode": "74105335",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 807056,
+    "prod_code": 3097,
+    "prd_name": "Ulcogant 1g Suspension",
+    "form": "frasco 200ml",
+    "barcode": "7702418001008",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 807056,
+    "prod_code": 3811,
+    "prd_name": "Nostrila Gotas Nasal",
+    "form": "frasco 15ml",
+    "barcode": "7420002000175",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 807056,
+    "prod_code": 4645,
+    "prd_name": "CardioAspirina 81mg",
+    "form": "frasco 30 tabletas",
+    "barcode": "011418203013",
+    "qty": 3,
+    "scan": 0
+  },
+  {
+    "cod_venta": 807056,
+    "prod_code": 5502,
+    "prd_name": "Miel Balsamica Jenjibre",
+    "form": "frasco 120ml",
+    "barcode": "7420000602159",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 807056,
+    "prod_code": 5503,
+    "prd_name": "Miel Balsamica Limon",
+    "form": "frasco 120ml",
+    "barcode": "7420000601954",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 807056,
+    "prod_code": 5994,
+    "prd_name": "Vytorin 10/20mg",
+    "form": "28 tabletas",
+    "barcode": "7897337714723",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 807056,
+    "prod_code": 6181,
+    "prd_name": "Diclo-K Pediatrico",
+    "form": "5 supositorios",
+    "barcode": "7460536520244",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 807056,
+    "prod_code": 6553,
+    "prd_name": "Pharmegoxin 0.25mg",
+    "form": "30 tabletas",
+    "barcode": "7410003426036",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 807056,
+    "prod_code": 7264,
+    "prd_name": "BetaSerc 16mg",
+    "form": "20 comprimidos",
+    "barcode": "7501033958007",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 807056,
+    "prod_code": 7271,
+    "prd_name": "Modifical 4mg",
+    "form": "ampolla 4ml",
+    "barcode": "7401069001749",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 807056,
+    "prod_code": 7293,
+    "prd_name": "Lacoryl 60mg",
+    "form": "28 capsulas",
+    "barcode": "7702207140581",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 807056,
+    "prod_code": 7531,
+    "prd_name": "Alerno 20mg",
+    "form": "10 comprimidos",
+    "barcode": "8436030160070",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 807056,
+    "prod_code": 7539,
+    "prd_name": "Melex 1mg",
+    "form": "30comprimidos",
+    "barcode": "5600360210139",
+    "qty": 2,
+    "scan": 0
+  },
+  {
+    "cod_venta": 807056,
+    "prod_code": 8240,
+    "prd_name": "Yaz",
+    "form": "28 comprimidos",
+    "barcode": "7896116861634",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 807056,
+    "prod_code": 9270,
+    "prd_name": "Promeral 200mg",
+    "form": "30 capsulas",
+    "barcode": "7702207144534",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 807056,
+    "prod_code": 9854,
+    "prd_name": "Nexium 40mg",
+    "form": "28 comprimidos",
+    "barcode": "7501098606653",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 807056,
+    "prod_code": 9860,
+    "prd_name": "Nexium 20mg",
+    "form": "28 comprimidos",
+    "barcode": "7501098606721",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 807056,
+    "prod_code": 12818,
+    "prd_name": "Bienex 15mg",
+    "form": "1 de 30",
+    "barcode": "7703153016371",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 807056,
+    "prod_code": 13404,
+    "prd_name": "Panadol Azul ExtraFuerte (CAJITA)",
+    "form": "16 tabletas",
+    "barcode": "7451079003073",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 807056,
+    "prod_code": 14156,
+    "prd_name": "Efexor XR 150mg",
+    "form": "14 capsulas",
+    "barcode": "7441139402724",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 807056,
+    "prod_code": 14385,
+    "prd_name": "Betaserc 24mg",
+    "form": "20 tabletas",
+    "barcode": "7501033957871",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 807056,
+    "prod_code": 14545,
+    "prd_name": "Loratadina 10mg ADIUVO",
+    "form": "1 de 30",
+    "barcode": "0000000",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 807056,
+    "prod_code": 15816,
+    "prd_name": "Maximum D3 Solucion Bebible",
+    "form": "Vial 2ml",
+    "barcode": "7401156614111",
+    "qty": 1,
+    "scan": 0
+  },{
+    "cod_venta": 777777,
+    "prod_code": 33,
+    "prd_name": "Solu-Medrol 40mg/ml injectable",
+    "form": "ampolla 1ml",
+    "barcode": "94333",
+    "qty": 4,
+    "scan": 0
+  },
+  {
+    "cod_venta": 777777,
+    "prod_code": 203,
+    "prd_name": "Batrafen Laca para Uñas",
+    "form": "frasco 3ml",
+    "barcode": "7591044107983",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 777777,
+    "prod_code": 272,
+    "prd_name": "Depo-Medrol 40 injectable",
+    "form": "ampolla 1ml",
+    "barcode": "030280010734",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 777777,
+    "prod_code": 357,
+    "prd_name": "Aero-OM 40mg",
+    "form": "30 comprimidos",
+    "barcode": "7751384129803",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 777777,
+    "prod_code": 777,
+    "prd_name": "Enantyum Gel",
+    "form": "tubo de 30g",
+    "barcode": "7406048001031",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 777777,
+    "prod_code": 840,
+    "prd_name": "Atrovent Solucion para Nebulizador",
+    "form": "frasco con 20ml",
+    "barcode": "7501037908930",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 777777,
+    "prod_code": 962,
+    "prd_name": "Clexane 40mg Injectable",
+    "form": "2 jeringas pre-llenadas",
+    "barcode": "3582910028055",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 777777,
+    "prod_code": 1304,
+    "prd_name": "Xinatos Jarabe",
+    "form": "frasco de 120ml",
+    "barcode": "7420025000534",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 777777,
+    "prod_code": 1877,
+    "prd_name": "Sudagrip Injectable",
+    "form": "ampolla de 5ml",
+    "barcode": "74105335",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 777777,
+    "prod_code": 3097,
+    "prd_name": "Ulcogant 1g Suspension",
+    "form": "frasco 200ml",
+    "barcode": "7702418001008",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 777777,
+    "prod_code": 3811,
+    "prd_name": "Nostrila Gotas Nasal",
+    "form": "frasco 15ml",
+    "barcode": "7420002000175",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 777777,
+    "prod_code": 4645,
+    "prd_name": "CardioAspirina 81mg",
+    "form": "frasco 30 tabletas",
+    "barcode": "011418203013",
+    "qty": 3,
+    "scan": 0
+  },
+  {
+    "cod_venta": 777777,
+    "prod_code": 5502,
+    "prd_name": "Miel Balsamica Jenjibre",
+    "form": "frasco 120ml",
+    "barcode": "7420000602159",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 777777,
+    "prod_code": 5503,
+    "prd_name": "Miel Balsamica Limon",
+    "form": "frasco 120ml",
+    "barcode": "7420000601954",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 777777,
+    "prod_code": 5994,
+    "prd_name": "Vytorin 10/20mg",
+    "form": "28 tabletas",
+    "barcode": "7897337714723",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 777777,
+    "prod_code": 6181,
+    "prd_name": "Diclo-K Pediatrico",
+    "form": "5 supositorios",
+    "barcode": "7460536520244",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 777777,
+    "prod_code": 6553,
+    "prd_name": "Pharmegoxin 0.25mg",
+    "form": "30 tabletas",
+    "barcode": "7410003426036",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 777777,
+    "prod_code": 7264,
+    "prd_name": "BetaSerc 16mg",
+    "form": "20 comprimidos",
+    "barcode": "7501033958007",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 777777,
+    "prod_code": 7271,
+    "prd_name": "Modifical 4mg",
+    "form": "ampolla 4ml",
+    "barcode": "7401069001749",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 777777,
+    "prod_code": 7293,
+    "prd_name": "Lacoryl 60mg",
+    "form": "28 capsulas",
+    "barcode": "7702207140581",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 777777,
+    "prod_code": 7531,
+    "prd_name": "Alerno 20mg",
+    "form": "10 comprimidos",
+    "barcode": "8436030160070",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 777777,
+    "prod_code": 7539,
+    "prd_name": "Melex 1mg",
+    "form": "30comprimidos",
+    "barcode": "5600360210139",
+    "qty": 2,
+    "scan": 0
+  },
+  {
+    "cod_venta": 777777,
+    "prod_code": 8240,
+    "prd_name": "Yaz",
+    "form": "28 comprimidos",
+    "barcode": "7896116861634",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 777777,
+    "prod_code": 9270,
+    "prd_name": "Promeral 200mg",
+    "form": "30 capsulas",
+    "barcode": "7702207144534",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 777777,
+    "prod_code": 9854,
+    "prd_name": "Nexium 40mg",
+    "form": "28 comprimidos",
+    "barcode": "7501098606653",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 777777,
+    "prod_code": 9860,
+    "prd_name": "Nexium 20mg",
+    "form": "28 comprimidos",
+    "barcode": "7501098606721",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 777777,
+    "prod_code": 12818,
+    "prd_name": "Bienex 15mg",
+    "form": "1 de 30",
+    "barcode": "7703153016371",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 777777,
+    "prod_code": 13404,
+    "prd_name": "Panadol Azul ExtraFuerte (CAJITA)",
+    "form": "16 tabletas",
+    "barcode": "7451079003073",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 777777,
+    "prod_code": 14156,
+    "prd_name": "Efexor XR 150mg",
+    "form": "14 capsulas",
+    "barcode": "7441139402724",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 777777,
+    "prod_code": 14385,
+    "prd_name": "Betaserc 24mg",
+    "form": "20 tabletas",
+    "barcode": "7501033957871",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 777777,
+    "prod_code": 14545,
+    "prd_name": "Loratadina 10mg ADIUVO",
+    "form": "1 de 30",
+    "barcode": "0000000",
+    "qty": 1,
+    "scan": 0
+  },
+  {
+    "cod_venta": 777777,
+    "prod_code": 15816,
+    "prd_name": "Maximum D3 Solucion Bebible",
+    "form": "Vial 2ml",
+    "barcode": "7401156614111",
+    "qty": 1,
+    "scan": 0
+  }
+]

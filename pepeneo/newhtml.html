@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html >
+    <head>
+        <script src="https://code.jquery.com/jquery-1.9.1.min.js"></script>
+        <meta http-equiv="refresh" content="350">
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+        <link href="http://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+        <link type="text/css" rel="stylesheet" href="css/materialize.css"  media="screen,projection"/>
+        <script src="../lib/jquery.min.js" type="text/javascript"></script>
+        <script type="text/javascript" src="js/materialize.js"></script>
+        <script> $(document).ready(function () {
+                $(".dropdown-button").dropdown();
+                $(".button-collapse").sideNav();
+            })</script><script>
+                        (function (i, s, o, g, r, a, m) {
+                            i['GoogleAnalyticsObject'] = r;
+                            i[r] = i[r] || function () {
+                                (i[r].q = i[r].q || []).push(arguments)
+                            }, i[r].l = 1 * new Date();
+                            a = s.createElement(o),
+                                    m = s.getElementsByTagName(o)[0];
+                            a.async = 1;
+                            a.src = g;
+                            m.parentNode.insertBefore(a, m)
+                        })(window, document, 'script', 'https://www.google-analytics.com/analytics.js', 'ga');
+
+                ga('create', 'UA-93604222-1', 'auto');
+                ga('send', 'pageview');
+
+        </script>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <script src="js/highcharts.js"></script>
+        <script src="js/highcharts-more.js"></script>
+        <script src="js/solid-gauge.js"></script>
+        <script src="js/map.js"></script>
+        <script src="js/data.js"></script>
+        <script src="js/exporting.js"></script>
+        <script src="js/drilldown.js"></script>
+        <script src="js/hn-all.js"></script>
+        <script src="../lib/alasql/dist/alasql.min.js" type="text/javascript"></script>
+
+        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.11.4/jquery-ui.min.js"></script>
+        <link rel="stylesheet" type="text/css" href="dist/pivot.css">
+        <script type="text/javascript" src="dist/pivot.js"></script>
+        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui-touch-punch/0.2.3/jquery.ui.touch-punch.min.js"></script>
+        <script src="../lib/randomize.js" type="text/javascript"></script>
+    <div class="row">
+        <div class="col s12"><img   class="responsive-img z-depth-5" src="img/logo-01.jpg"></div>
+    </div>
+</ul>
+<nav>
+    <div class="nav-wrapper  red accent-4 z-depth-4">
+        <a href="#!" class="brand-logo">&nbsp;  Partido Liberal de Honduras Consulta Municipal</a>
+        <a href="#" data-activates="mobile-demo" class="button-collapse"><i class="material-icons">menu</i></a>
+        <ul class="right hide-on-med-and-down">
+            <li onclick="gotopconsultadepartamental(1, 1, 4, 1, 71, 59, 1)"><a href="index.html" >Presidente</a></li>
+
+            <!-- Dropdown Trigger -->
+            <li><a class="dropdown-button" href="diputados.html" data-activates="dropdown2">Diputados<i class="material-icons right"></i></a></li>
+            <li><a class="dropdown-button" href="corporacion.html" data-activates="dropdown1">Corporación Municipal<i class="material-icons right"></i></a></li>
+            <li><a class="dropdown-button" href="consultas.html" data-activates="dropdown1"><i class="material-icons right"></i></a></li>
+            <li><a class="dropdown-button" href="actaDetalle.html" data-activates="dropdown1">Actas<i class="material-icons right"></i></a></li>
+            <li><a class="dropdown-button" href="integracionPresidencial.html" data-activates="dropdown1">Integración<i class="material-icons right"></i></a></li>
+        </ul>
+        <ul class="side-nav" id="mobile-demo">
+            <li><a href="pliberal.html">Presidente</a></li>
+
+            <!-- Dropdown Trigger -->
+            <li><a class="dropdown-button" href="liberaldiputados.html" data-activates="dropdown2">Diputados<i class="material-icons right"></i></a></li>
+            <li><a class="dropdown-button" href="#!" data-activates="dropdown1">Corporacion Municipal<i class="material-icons right"></i></a></li>
+
+        </ul>
+    </div>
+</nav>
+<nav>
+    <div class="nav-wrapper teal lighten-3 z-depth-5">
+        <div class="col s12">
+            <a href="../index.html" class="breadcrumb">&nbsp;Inicio</a>
+            <a href="index.html" class="breadcrumb" >Partido</a>
+            <a  href="pconsultadepartamental.html" class="breadcrumb" >Departamentos</a>
+            <a  class="breadcrumb" >Municipios</a>
+        </div>
+    </div>
+</nav>
+<div class="row"></div>
+<div class="row"></div>
+
+
+<script type="text/javascript">
+    var group = ''
+    var folder = ''
+    function remCentros() {
+        if ($('#cenBtn').text() != 'Ocultar Municipios') {
+            $('#cenBtn').text('Ocultar Municipios')
+            $.getJSON(folder, function (mps) {
+                JSON.stringify(mps);
+                $("#output").pivot(mps, {
+                    rows: ["municipio"], // ES CANDIDATOS CORREGIR QUERY
+                    cols: [group],
+                    //aggregator: sum(intFormat)(["votos"]),
+                    aggregator: $.pivotUtilities.aggregatorTemplates.sum(function (x) {
+                        return (x == 0) ? '0' : x;
+                    })(['votos']),
+                    vals: ["votos"]
+                });
+            })
+            setTimeout(function () {
+                $('.pvtTable tbody tr').click(function () {
+                    localStorage.setItem('centro', $(this).find('th:first').text())
+                    window.location = 'pmesas.html';
+                });
+            }, 500)
+        } else {
+            $('#cenBtn').text('Ver Municipios')
+            $.getJSON(folder, function (mps) {
+                JSON.stringify(mps);
+                $("#output").pivot(mps, {
+                    //rows: ["nombre_centro"], // ES CANDIDATOS CORREGIR QUERY
+                    cols: [group],
+                    //aggregator: sum(intFormat)(["votos"]),
+                    aggregator: $.pivotUtilities.aggregatorTemplates.sum(function (x) {
+                        return (x == 0) ? '0' : x;
+                    })(['votos']),
+                    vals: ["votos"]
+                });
+            })
+
+        }
+    }
+    function printXls() {
+        var xls = $('.pvtTable').html();
+
+        var element = document.createElement('a');
+        element.setAttribute('href', 'data:text/plain;charset=utf-8,' + '<table><tr><td>Fecha y Hora</td><td>' + fechahora + '</td></tr><tr><td>Partido</td><td>' + localStorage.getItem("nombrepartido") + '</td></tr><tr><td>Nivel Electoral</td><td>' + localStorage.getItem("nombrenivel") + '</td></tr><tr><td>Departamento</td><td>' + localStorage.getItem("fileDep") + '</td></tr></table><br/>' + '<table>' + encodeURIComponent(xls) + '</table>');
+        element.setAttribute('download', 'exportacion.xls');
+
+        element.style.display = 'none';
+        document.body.appendChild(element);
+
+        element.click();
+
+        document.body.removeChild(element);
+    }
+    $(function () {
+        var modo = localStorage.getItem('modo')
+        var pivotr = localStorage.getItem('pivotr')
+
+        var departamento = localStorage.getItem('fileDep')
+
+        var str = String(localStorage.getItem('fileDep')).split("-");
+        var dep = str[1];
+        folder = ''
+        group = ''
+        switch (modo) {
+            case '1':
+                folder = 'e-engine/presidencial/departamentos/' + departamento + '.json?id=' + randomString();
+                group = 'candidato'
+                break;
+            case '2':
+                folder = 'e-engine/congreso/departamentos/' + departamento + '.json?id=' + randomString();
+                group = 'movimiento'
+                break;
+            case '3':
+                folder = 'e-engine/municipal/departamentos/' + departamento + '.json?id=' + randomString();
+                group = 'movimiento'
+                break;
+        }
+        if (modo == 3) {
+            $('#excel').hide();
+            $('#output').hide();
+            $('#titleHid').hide()
+        }
+        if (modo == 2) {
+            $("#summary").hide();
+        }
+
+        var sum = $.pivotUtilities.aggregatorTemplates.sum;
+        var numberFormat = $.pivotUtilities.numberFormat;
+        var intFormat = numberFormat({digitsAfterDecimal: 0});
+        $.getJSON(folder, function (mps) {
+            JSON.stringify(mps);
+            $("#output").pivot(mps, {
+                //rows: ["municipio"], // ES CANDIDATOS CORREGIR QUERY
+                cols: [group],
+                //aggregator: sum(intFormat)(["votos"]),
+                aggregator: $.pivotUtilities.aggregatorTemplates.sum(function (x) {
+                    return (x == 0) ? '0' : x;
+                })(['votos']),
+                vals: ["votos"]
+            });
+            var dist = alasql('SELECT DISTINCT municipio  FROM ?', [mps]);
+            console.log(dist.length);
+            console.log(JSON.stringify(dist));
+            var options = '';
+            for (var i = 0; i < dist.length; i++) {
+                options += "<option value='" + dist[i].municipio + "'>" + dist[i].municipio + "</option>"
+                if (i == (dist.length - 1)) {
+                    $('#mnSelect').find('option').remove();
+                    $('#mnSelect').append(options);
+                    $('.pvtTable tbody tr').click(function () {
+                        localStorage.setItem('municipio', $(this).find('th:first').text())
+                        window.location = 'pcentrodevotacion.html';
+                    });
+                    var pathRoot = ''
+                    switch (pivotr) {
+                        case '1':
+                            pathRoot = 'e-engine/mersprocesadasyvotos/presidencial/participacion.json?id=' + randomString();
+                            break;
+                        case '2':
+                            pathRoot = 'e-engine/mersprocesadasyvotos/diputados/participacion.json?id=' + randomString();
+                            break;
+                        case '3':
+                            pathRoot = 'e-engine/mersprocesadasyvotos/corporacion/participacion.json?id=' + randomString();
+                            break;
+
+                    }
+
+                    $.getJSON(pathRoot, {}, function (json) {
+                        console.log(json);
+                        var sel = alasql('SELECT SUM(validos) as valido,SUM(nulos) as nulos, SUM(blancos) as blancos FROM ? WHERE nombre_departamento =  "' + dep + '"', [json]);
+                        var mers_proc = alasql('SELECT COUNT(*) as mers_proc FROM ? WHERE estado = 4 AND  nombre_departamento =  "' + dep + '"', [json]);
+                        var mers_x_proc = alasql('SELECT COUNT(*) as mers_x_proc FROM ? WHERE estado <> 4 AND  nombre_departamento =  "' + dep + '"', [json]);
+                        console.log(JSON.stringify(mers_proc));
+                        console.log(JSON.stringify(mers_x_proc));
+                        var votos_validos = sel[0].valido
+                        var votos_nulos = sel[0].nulos
+                        var votos_blancos = sel[0].blancos
+                        var mersProc = mers_proc[0].mers_proc
+                        var mers_x_proc = mers_x_proc[0].mers_x_proc
+
+                        $('#votos_validos').text(votos_validos);
+                        $('#votos_nulos').text(votos_nulos);
+                        $('#votos_blancos').text(votos_blancos);
+                        $('#mersProc').text(mersProc);
+                        $('#mers_x_proc').text(mers_x_proc);
+                        var percentage1 = (mersProc / (mersProc + mers_x_proc) * 100)
+                        var percentage2 = (mers_x_proc / (mersProc + mers_x_proc) * 100)
+                        var percentage3 = (votos_validos / (votos_validos + votos_nulos + votos_blancos) * 100)
+                        var percentage4 = (votos_nulos / (votos_validos + votos_nulos + votos_blancos) * 100)
+                        var percentage5 = (votos_blancos / (votos_validos + votos_nulos + votos_blancos) * 100)
+                        var sum1 = (votos_validos + votos_nulos + votos_blancos)
+                        $('#perc1').text(percentage1.toFixed(2) + '%');
+                        $('#perc2').text(percentage2.toFixed(2) + '%');
+                        $('#perc3').text(percentage3.toFixed(2) + '%');
+                        $('#perc4').text(percentage4.toFixed(2) + '%');
+                        $('#perc5').text(percentage5.toFixed(2) + '%');
+                        $('#sum1').text(sum1.toFixed(0));
+
+                    })
+                }
+            }
+
+        });
+
+
+
+    });
+    function goToCentroVotacion() {
+        localStorage.setItem('municipio', $('#mnSelect').val())
+        window.location = 'pcentrodevotacion.html';
+    }
+
+</script>
+<div class=row>
+
+    <b id="nombrenivel"></b>
+    <p>Seleccione un Municipio</p>
+    <select id="mnSelect" style="margin-top:30px; margin-bottom:10px;width:30%" class= "browser-default" >
+    </select>
+    <button onclick="goToCentroVotacion()" class="waves-effect waves-light btn waves-input-wrapper" >
+        <input class="waves-button-input" type="submit" value="Ver Centros">
+    </button>
+    <button id="excel" onclick="printXls()" class="waves-effect waves-light btn waves-input-wrapper" >
+        <input class="waves-button-input" type="submit" value="Exportar Excel">
+    </button>
+    <button id="cenBtn" onclick="remCentros()" class="waves-effect waves-light btn" >
+        Ver Municipios
+    </button>
+    <h5 id="titleHid" style="width:90%;text-align: right">Resumen de Votos  <span id="nombrenivel3"></span> </h5>
+    <div class="row">
+        <div id="output"  ></div>
+    </div>
+    <div class="row ">
+        <div class="card" >
+            <div class="col s12 m1 "></div>	
+            <div class="col s12 m3 z-depth-5" id="summary">
+                <h6>Resumen de Votos  <span id="nombrenivel1"></span> </h6>
+                <table class="striped">
+                    <tbody>
+                        <tr>
+                            <td>Votos Validos:</td>
+                            <td id="votos_validos"></td>
+                            <td id="perc3"></td>
+                        </tr>
+                        <tr>
+                            <td>Votos Nulos:</td>
+                            <td id="votos_nulos"></td>
+                            <td id="perc4"></td>
+
+                        </tr>
+                        <tr>
+                            <td>Votos Blancos:</td>
+                            <td id="votos_blancos"></td>
+                            <td id="perc5"></td>
+                        </tr>
+                        <tr>
+                            <td>Total Votos:</td>
+                            <td id="sum1"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col s12 m1"></div>
+            <div class="col s12 m3 z-depth-5" >
+                <h6>Resumen de Mesas <span id="nombrenivel2"></span> </h6>
+                <table class="striped">
+                    <tbody>
+                        <tr>
+                            <td> Mers Procesadas:</td>
+                            <td id="mersProc"></td>
+                            <td id="perc1"></td>
+                        </tr>
+                        <tr>
+                            <td>Mers Por Procesar:</td>
+                            <td id="mers_x_proc"></td>
+                            <td id="perc2"></td>
+
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <script>
+                var arr = String(localStorage.getItem('fileDep')).split('-')
+
+                $('#nombrenivel').text(localStorage.getItem('nombrenivel'))
+                $('#departamento').text(arr[1])
+                $('#nombrenivel1').text(arr[1])
+                $('#nombrenivel2').text(arr[1])
+                $('#nombrenivel3').text(arr[1])
+            </script>
+
+
+        </div>
+        <script>var dt = new Date();
+            var month = dt.getMonth() + 1;
+            var day = dt.getDate();
+            var year = dt.getFullYear();
+            var hora = dt.getHours();
+            var minutos = dt.getMinutes();
+            var segundos = dt.getSeconds();
+            var fechahora = (day + '-' + month + '-' + year + ' ' + hora + ':' + minutos + ':' + segundos);
+        </script>
+        </html>

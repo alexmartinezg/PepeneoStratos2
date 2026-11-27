@@ -1,0 +1,36 @@
+<ion-view view-title="Inventario Muerto" class="backgroud">
+    <ion-content ng-class="{expanded: isExpanded}">
+        <ion-refresher pulling-text="Arrastra para actualizar" on-refresh="doRefresh()">
+        </ion-refresher>
+
+        <input placeholder="  Buscar por ID de Pedido" ng-model="searchWord" type="text" class="block"
+               style="margin: 5%; padding-right: 20px; width: 90%;">
+
+        <!-- Muestra toda la lista por defecto; filtra solo si se escribe algo -->
+        <div ng-repeat="p in pedidos | filter: (searchWord ? { id: searchWord } : undefined) | orderBy: '-id'" class="list container-item">
+            <div ng-click="gotoDetalle(p.id)" class="card-gallery ink item list-item">
+                <div class="head-title">
+                    <h3 style="color: white; text-align: center; white-space: normal;">
+                        {{p.nombre}} <br>
+                        Pedido #{{p.id}}
+                    </h3>
+                </div>
+                <div class="row" style="border-top: 1px solid gray; background-color: white; align-items: center;">
+                    <div class="col col-80">
+                        <p style="margin-left: 10px; font-size: 15px; margin-bottom: 4px;">
+                            Total: <b>{{moneda}} {{p.total | number:2}}</b>
+                        </p>
+                        <p style="margin-left: 10px; font-size: 13px; color: #666;">
+                            Fecha: {{p.fec_com | date:'dd/MM/yyyy HH:mm'}}
+                        </p>
+                    </div>
+                    <div class="col col-20">
+                        <p style="text-align: center; margin: 0;">
+                            <i class="ion-chevron-right" style="font-size: 28px; color: #888;"></i>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ion-content>
+</ion-view>

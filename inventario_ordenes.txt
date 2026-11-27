@@ -1,0 +1,25 @@
+[
+    {
+        "cod_venta":1,
+"prd_code": 2871,
+"prd_name": "Trazidex Ungena, 3.5 g",
+"qty": 10,
+"barcode": "736085410860",
+"fecha": "2022-03-11 15:24:14.450",
+"scan": 0,
+"precio":10,
+"oculto":1
+},
+
+{
+    "cod_venta":1,
+"prd_code": 927,
+"prd_name": "Sal Andrews, Clasica, 12 sobres",
+"qty": 30,
+"barcode": "74410330",
+"fecha": "2022-03-11 15:24:14.450",
+"scan": 0,
+"precio":10,
+"oculto":1
+}
+]

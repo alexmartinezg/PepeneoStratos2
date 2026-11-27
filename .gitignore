@@ -1,0 +1,16 @@
+﻿# .gitignore
+[Pp]lugins/android.json
+[Pp]lugins/windows.json
+[Pp]lugins/wp8.json
+[Pp]lugins/remote_ios.json
+/[Pp]latforms/
+/node_modules
+/.vs
+/.vscode
+
+bin/
+plugins/
+bower_components/
+node_modules/
+.vs/
+.vscode/
